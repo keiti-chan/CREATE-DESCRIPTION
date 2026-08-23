@@ -7,6 +7,25 @@ readable audit result.
 It is a drafting and checking tool. It does not publish to WooCommerce, verify
 supplier claims, or replace human approval.
 
+## Current status
+
+This is the accepted KFK product-description standard, not a proposal. It is
+actively used by the content team to prepare and audit 2026/27 listing copy.
+
+The first controlled KFK rollout was completed on 23 August 2026 through the
+separate WooCommerce publishing workflow:
+
+- 5 listings completed the production pilot;
+- 31 further reviewed listings were published after a fresh Woo fact check;
+- all 36 published descriptions passed WooCommerce readback verification; and
+- two Bayern Green records (`221494` and `221503`) were deliberately withheld
+  for manual review because their current Woo configuration produced the same
+  fixed-player description.
+
+The publishing workflow remains separate from this browser tool. This project
+creates the approved HTML and audit evidence; a human-approved,
+description-only WooCommerce process applies it safely to live listings.
+
 ## Start here
 
 There is nothing to install. Open [`index.html`](./index.html) in a browser.
@@ -22,10 +41,16 @@ There is nothing to install. Open [`index.html`](./index.html) in a browser.
    League` resolves to **Roshn Saudi League**.
 5. For shirt-only products and Baby Bodysuits, the shorts-colour field is
    disabled and omitted from the description.
-6. Add a verified design detail only when the image or approved record supports
+6. Use the optional **Image colour assistant** when helpful. It runs only in the
+   browser and suggests/captures colours from the uploaded image; the team must
+   still confirm or edit each colour before generating copy. It is not an AI
+   fact-verification service.
+7. Add a verified design detail only when the image or approved record supports
    it. Leave it blank when unsure.
-7. Select **Generate**.
-8. Check the Preview, HTML and Audit tabs before copying the HTML into a
+8. Select **Generate**. Select it again to move to the next eligible fact-safe
+   plan. Use **Clear all** to reset the form and output before starting another
+   listing.
+9. Check the Preview, HTML and Audit tabs before copying the HTML into a
    human-review workflow.
 
 The **Load sample** button is for testing the builder only. Do not use sample
@@ -41,6 +66,11 @@ facts as evidence for a real product.
 - fixed KFK facts and approved material wording;
 - main-colour and sleeve-badge details, including the league when available; and
 - unsupported claims and unsafe HTML.
+
+The Image colour assistant can make colour entry faster: upload a product image,
+choose shirt, shorts or socks, then click the garment or a suggested palette
+colour. It is an adjustable suggestion tool, not evidence by itself. Do not use
+it to fill a colour the reviewer cannot confirm from the image or product record.
 
 For KFK no-socks products, **What’s Included** lists only the shirt and
 matching shorts. `Socks are not included` appears in the opening and **Before
@@ -79,6 +109,13 @@ without changing the facts. Controlled wording pools still rotate for material
 notes, sizing warnings and plain-product personalisation. Critical facts, prices,
 limits and return warnings keep their approved meaning.
 
+Badge price is not written into generated descriptions. The live price belongs
+to the WooCommerce product option. The builder can show an optional,
+league-specific sleeve badge only when the team has confirmed that it is
+available and entered the league. `MLS` is normalised to **Major League Soccer
+(MLS)**; `Saudi Pro League`, `SPL` and `RSL` are normalised to **Roshn Saudi
+League**.
+
 Baby listings use the dedicated **Baby Bodysuit** selection. This is a one-piece
 item, not a shirt-and-shorts kit: the builder lists one baby football bodysuit
 and does not infer shorts or socks from a legacy product title containing
@@ -107,6 +144,7 @@ app.js                             Fact normalisation, branch selection, HTML re
 templates/product/                 Product copy patterns
 templates/bundle/                  Existing bundle copy patterns
 templates/template-registry.js     Makes both template families available to the app
+AGENTS.md                          Guardrails for future Codex work in this repo
 ```
 
 See [`templates/README.md`](./templates/README.md) before changing template
@@ -122,3 +160,10 @@ publishing approval.
 
 Bundles remain in the prototype, but bundle content is intentionally outside
 the current product-template rewrite.
+
+## Before changing this tool
+
+Read [`AGENTS.md`](./AGENTS.md) and [`templates/README.md`](./templates/README.md).
+Keep the tool dependency-free, preserve the fact-first audit rules, and test a
+standard kids kit, a no-socks kit, a shirt-only item, a fixed-player item, Baby
+Bodysuit, and badge available/unavailable behaviour after relevant changes.
